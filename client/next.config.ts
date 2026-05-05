@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'export', // Permite generar una versión estática para Firebase Hosting
+  /* Configuración optimizada para Vercel */
   images: {
-    unoptimized: true, // Necesario para hosting estático
+    unoptimized: true,
   },
 };
 
