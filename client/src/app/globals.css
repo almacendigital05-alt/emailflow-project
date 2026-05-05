@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.13 0.02 272);
+  --color-foreground: oklch(0.98 0.01 272);
+  
+  --color-primary: oklch(0.65 0.24 272);
+  --color-primary-foreground: oklch(0.98 0.01 272);
+  
+  --color-secondary: oklch(0.25 0.04 272);
+  --color-secondary-foreground: oklch(0.98 0.01 272);
+  
+  --color-accent: oklch(0.75 0.15 150);
+  --color-accent-foreground: oklch(0.13 0.02 272);
+  
+  --color-destructive: oklch(0.6 0.2 25);
+  --color-destructive-foreground: oklch(0.98 0.01 272);
+  
+  --color-muted: oklch(0.25 0.02 272);
+  --color-muted-foreground: oklch(0.7 0.02 272);
+  
+  --color-card: oklch(0.18 0.03 272);
+  --color-card-foreground: oklch(0.98 0.01 272);
+  
+  --color-border: oklch(0.25 0.03 272);
+  --color-input: oklch(0.2 0.03 272);
+  --color-ring: oklch(0.65 0.24 272);
+  
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-accent;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
